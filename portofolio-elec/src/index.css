@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap');
+
+body { font-family: 'Inter', sans-serif; }
+html { scroll-behavior: smooth; }
+.font-display { font-family: 'Bebas Neue', sans-serif; }
+
+.circuit-line {
+  background: linear-gradient(90deg, transparent, #FFD700, transparent);
+  height: 2px;
+  opacity: 0.6;
+  animation: circuit-pulse 2s ease-in-out infinite;
+}
+@keyframes circuit-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+.grid-pattern {
+  background-image: 
+    linear-gradient(rgba(255, 215, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 215, 0, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.electric-glow { box-shadow: 0 0 20px rgba(255, 215, 0, 0.3), 0 0 40px rgba(255, 215, 0, 0.1); }
+.electric-glow-hover:hover { box-shadow: 0 0 25px rgba(255, 215, 0, 0.4); }
+.merge-card { transition: transform 0.2s ease-out, opacity 0.5s ease; }
+.perspective-3d { perspective: 1200px; }
+.card-3d { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease; }

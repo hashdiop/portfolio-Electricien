@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Électricité Pro | Portfolio Électricien</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'volt': '#FFD700',
+                        'spark': '#FFA500',
+                        'dark-circuit': '#0a0e17',
+                        'wire': '#1e293b',
+                        'current': '#22d3ee',
+                    },
+                    animation: {
+                        'spark': 'spark 2s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        spark: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.3' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        .font-display { font-family: 'Bebas Neue', sans-serif; }
+        
+        /* Effet éclair / circuit */
+        .circuit-line {
+            background: linear-gradient(90deg, transparent, #FFD700, transparent);
+            height: 2px;
+            opacity: 0.6;
+            animation: circuit-pulse 2s ease-in-out infinite;
+        }
+        @keyframes circuit-pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* Grille électrique en arrière-plan */
+        .grid-pattern {
+            background-image: 
+                linear-gradient(rgba(255, 215, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 215, 0, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        /* Glow électrique */
+        .electric-glow {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3), 0 0 40px rgba(255, 215, 0, 0.1);
+        }
+        
+        .electric-glow-hover:hover {
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+        }
+        
+        /* Mode clair - contraste amélioré pour lisibilité */
+        html[data-theme="light"] body { background: #f1f5f9; color: #0c1222; }
+        html[data-theme="light"] .text-gray-100, html[data-theme="light"] .text-white { color: #0c1222 !important; }
+        html[data-theme="light"] .text-gray-300 { color: #334155 !important; }
+        html[data-theme="light"] .text-gray-400 { color: #475569 !important; }
+        html[data-theme="light"] .text-gray-500 { color: #334155 !important; }
+        html[data-theme="light"] .bg-wire\/50 { background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        html[data-theme="light"] .bg-wire\/30 { background: #e2e8f0; }
+        html[data-theme="light"] .border-volt\/20 { border-color: rgba(184, 134, 11, 0.5); }
+        html[data-theme="light"] .text-volt { color: #b8860b !important; }
+        html[data-theme="light"] .grid-pattern { background-image: linear-gradient(rgba(120, 90, 0, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 90, 0, 0.08) 1px, transparent 1px); }
+        html[data-theme="light"] nav { background: rgba(255, 255, 255, 0.98); border-color: rgba(184, 134, 11, 0.4); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+        html[data-theme="light"] .bg-dark-circuit { background: #ffffff; }
+        html[data-theme="light"] input, html[data-theme="light"] textarea { background: #fff; border-color: rgba(184, 134, 11, 0.5); color: #0c1222; }
+        html[data-theme="light"] .circuit-line { background: linear-gradient(90deg, transparent, #b8860b, transparent); }
+        
+        /* Curseur custom - effet éclair */
+        .cursor-glow { position: fixed; width: 80px; height: 80px; border-radius: 50%; background: radial-gradient(circle, rgba(255,215,0,0.35) 0%, rgba(255,165,0,0.15) 40%, transparent 70%); pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); will-change: transform; }
+        html[data-theme="light"] .cursor-glow { background: radial-gradient(circle, rgba(184,134,11,0.3) 0%, rgba(184,134,11,0.1) 40%, transparent 70%); }
+        .cursor-glow.click { animation: cursor-spark 0.5s ease-out forwards; }
+        @keyframes cursor-spark { 0% { transform: translate(-50%, -50%) scale(1); opacity: 1; } 50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.8; } 100% { transform: translate(-50%, -50%) scale(2); opacity: 0; } }
+        @media (hover: none) { .cursor-glow { display: none !important; } }
+        
+        /* Animations scroll */
+        .animate-on-scroll { opacity: 0; transform: translateY(40px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+        .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+        .animate-on-scroll.delay-1 { transition-delay: 0.1s; }
+        .animate-on-scroll.delay-2 { transition-delay: 0.2s; }
+        .animate-on-scroll.delay-3 { transition-delay: 0.3s; }
+        .animate-on-scroll.delay-4 { transition-delay: 0.4s; }
+        .animate-on-scroll.delay-5 { transition-delay: 0.5s; }
+        .transition-smooth { transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+        
+        /* Merge au scroll - toutes sections (géré par JS) */
+        .merge-card { transition: transform 0.2s ease-out, opacity 0.5s ease; }
+        
+        /* Effets 3D */
+        .perspective-3d { perspective: 1200px; }
+        .preserve-3d { transform-style: preserve-3d; }
+        .card-3d { transform: perspective(800px) rotateX(0) rotateY(0) translateZ(0); transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease; backface-visibility: hidden; }
+        .card-3d:hover { transform: perspective(800px) rotateX(-5deg) rotateY(5deg) translateZ(20px); box-shadow: 0 25px 50px rgba(0,0,0,0.3), 0 0 30px rgba(255,215,0,0.15); }
+        .card-3d-wrapper { perspective: 1000px; }
+        .hero-3d { transform: perspective(1000px) rotateX(0deg); transform-origin: center center; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    </style>
+</head>
+<body class="bg-dark-circuit text-gray-100 min-h-screen overflow-x-hidden transition-colors duration-300">
+    <!-- Curseur custom effet éclair -->
+    <div id="cursor-glow" class="cursor-glow"></div>
+    
+    <!-- Grille de fond -->
+    <div class="fixed inset-0 grid-pattern pointer-events-none z-0"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-circuit/90 backdrop-blur-md border-b border-volt/20">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="font-display text-2xl text-volt tracking-wider"><span data-i="nav-logo">ÉLECTRIQUE</span><span class="text-white">PRO</span></a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#accueil" class="text-gray-300 hover:text-volt transition-colors" data-i="nav-home">Accueil</a>
+                <a href="#services" class="text-gray-300 hover:text-volt transition-colors" data-i="nav-services">Services</a>
+                <a href="#realisations" class="text-gray-300 hover:text-volt transition-colors" data-i="nav-works">Réalisations</a>
+                <a href="#contact" class="text-gray-300 hover:text-volt transition-colors" data-i="nav-contact">Contact</a>
+                <!-- Langue -->
+                <div class="flex items-center gap-1 border-l border-volt/30 pl-6">
+                    <button id="lang-fr" class="px-2 py-1 rounded text-sm font-medium transition-colors" data-lang="fr">FR</button>
+                    <span class="text-gray-500">/</span>
+                    <button id="lang-en" class="px-2 py-1 rounded text-sm font-medium transition-colors opacity-60 hover:opacity-100" data-lang="en">EN</button>
+                </div>
+                <!-- Mode clair/sombre -->
+                <button id="theme-toggle" class="p-2 rounded-lg hover:bg-volt/10 transition-colors" title="Mode clair/sombre" aria-label="Toggle theme">
+                    <svg id="icon-sun" class="w-5 h-5 text-volt hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <svg id="icon-moon" class="w-5 h-5 text-volt" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+            </div>
+            <div class="flex md:hidden items-center gap-2">
+                <div class="flex items-center gap-1 mr-2 border-r border-volt/30 pr-2">
+                    <button id="lang-fr-mobile" class="px-2 py-1 rounded text-sm font-medium text-volt" data-lang="fr">FR</button>
+                    <button id="lang-en-mobile" class="px-2 py-1 rounded text-sm font-medium opacity-60" data-lang="en">EN</button>
+                </div>
+                <button id="theme-toggle-mobile" class="p-2 text-volt" aria-label="Toggle theme">
+                    <svg id="icon-sun-mobile" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <svg id="icon-moon-mobile" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                </button>
+                <button class="text-volt">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden perspective-3d">
+        <div id="hero-content" class="max-w-6xl mx-auto px-6 text-center relative z-10 transition-transform duration-300 ease-out">
+            <div class="animate-on-scroll visible">
+            <div class="inline-flex items-center gap-2 mb-6 px-4 py-2 border border-volt/50 rounded-full text-volt text-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <span data-i="hero-badge">Électricien Certifié & Installateur</span>
+            </div>
+            <h1 class="font-display text-6xl md:text-8xl lg:text-9xl text-white tracking-wider mb-4" data-i="hero-title1">BRANCHEZ</h1>
+            <h2 class="font-display text-4xl md:text-6xl text-volt tracking-wider mb-6" data-i="hero-title2">VOTRE PROJET</h2>
+            <div class="circuit-line w-64 mx-auto my-8"></div>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-10" data-i="hero-desc">
+                Solutions électriques professionnelles pour particuliers et entreprises. 
+                Installation, rénovation et dépannage avec une expertise reconnue.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#contact" class="px-8 py-4 bg-volt text-dark-circuit font-semibold rounded-lg hover:bg-spark transition-all transition-smooth electric-glow-hover hover:scale-105" data-i="hero-cta1">Devis Gratuit</a>
+                <a href="#services" class="px-8 py-4 border border-volt text-volt rounded-lg hover:bg-volt/10 transition-all transition-smooth hover:scale-105" data-i="hero-cta2">Nos Services</a>
+            </div>
+            </div>
+        </div>
+        <div class="absolute bottom-20 left-1/2 -translate-x-1/2 w-16 h-16 text-volt animate-spark opacity-50">
+            <svg class="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="relative py-24 z-10 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16 merge-card" data-merge="0,-50">
+                <span class="text-volt text-sm tracking-widest" data-i="services-sub">CE QUE NOUS OFFRONS</span>
+                <h2 class="font-display text-5xl md:text-6xl text-white mt-2 mb-4" data-i="services-title">NOS SERVICES</h2>
+                <div class="circuit-line w-32 mx-auto"></div>
+            </div>
+            
+            <div id="services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 perspective-3d">
+                <div class="card-3d merge-card bg-wire/50 border border-volt/20 rounded-xl p-8 hover:border-volt/50 electric-glow-hover group" data-tilt data-merge="-120,-60">
+                    <div class="w-12 h-12 mb-4 text-volt group-hover:animate-pulse transition-transform duration-300">
+                        <svg class="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v2a1 1 0 01-1 1h-1v2a2 2 0 01-2 2h-1v2a2 2 0 01-2-2v-1H7a2 2 0 01-2-2v-2a2 2 0 01-2-2V9a2 2 0 012-2h1V5a1 1 0 011-1h3a1 1 0 001-1V4z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-volt mb-3" data-i="svc1-title">Installation Électrique</h3>
+                    <p class="text-gray-400" data-i="svc1-desc">Installations neuves, mises aux normes et tableaux électriques pour votre habitat ou entreprise.</p>
+                </div>
+                <div class="card-3d merge-card bg-wire/50 border border-volt/20 rounded-xl p-8 hover:border-volt/50 electric-glow-hover group" data-tilt data-merge="0,-100">
+                    <div class="w-12 h-12 mb-4 text-volt group-hover:animate-pulse transition-transform duration-300">
+                        <svg class="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-volt mb-3" data-i="svc2-title">Dépannage & Réparation</h3>
+                    <p class="text-gray-400" data-i="svc2-desc">Intervention rapide 7j/7 pour tous vos problèmes électriques : panne, court-circuit, dysfonctionnement.</p>
+                </div>
+                <div class="card-3d merge-card bg-wire/50 border border-volt/20 rounded-xl p-8 hover:border-volt/50 electric-glow-hover group" data-tilt data-merge="120,-60">
+                    <div class="w-12 h-12 mb-4 text-volt group-hover:animate-pulse transition-transform duration-300">
+                        <svg class="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-volt mb-3" data-i="svc3-title">Rénovation</h3>
+                    <p class="text-gray-400" data-i="svc3-desc">Mise aux normes NF C 15-100, remplacement de câblage et modernisation de vos installations.</p>
+                </div>
+                <div class="card-3d merge-card bg-wire/50 border border-volt/20 rounded-xl p-8 hover:border-volt/50 electric-glow-hover group" data-tilt data-merge="-120,60">
+                    <div class="w-12 h-12 mb-4 text-volt group-hover:animate-pulse transition-transform duration-300">
+                        <svg class="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-volt mb-3" data-i="svc4-title">Énergies Renouvelables</h3>
+                    <p class="text-gray-400" data-i="svc4-desc">Panneaux solaires, bornes de recharge véhicule électrique et solutions éco-responsables.</p>
+                </div>
+                <div class="card-3d merge-b bg-wire/50 border border-volt/20 rounded-xl p-8 hover:border-volt/50 electric-glow-hover group animate-on-scroll delay-4" data-tilt>
+                    <div class="w-12 h-12 mb-4 text-volt group-hover:animate-pulse transition-transform duration-300">
+                        <svg class="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-volt mb-3" data-i="svc5-title">Domotique</h3>
+                    <p class="text-gray-400" data-i="svc5-desc">Maison connectée, éclairage intelligent et systèmes d'automatisation sur mesure.</p>
+                </div>
+                <div class="card-3d merge-card bg-wire/50 border border-volt/20 rounded-xl p-8 hover:border-volt/50 electric-glow-hover group" data-tilt data-merge="120,60">
+                    <div class="w-12 h-12 mb-4 text-volt group-hover:animate-pulse transition-transform duration-300">
+                        <svg class="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-volt mb-3" data-i="svc6-title">Diagnostic & Expertise</h3>
+                    <p class="text-gray-400" data-i="svc6-desc">Étude de conformité, diagnostic électrique obligatoire et conseils personnalisés.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Réalisations -->
+    <section id="realisations" class="relative py-24 bg-wire/30 z-10 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16 merge-card" data-merge="0,-60">
+                <span class="text-volt text-sm tracking-widest" data-i="works-sub">NOTRE TRAVAIL</span>
+                <h2 class="font-display text-5xl md:text-6xl text-white mt-2 mb-4" data-i="works-title">RÉALISATIONS</h2>
+                <div class="circuit-line w-32 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 perspective-3d" id="works-grid">
+                <div class="card-3d merge-card rounded-xl overflow-hidden border border-volt/20 electric-glow-hover" data-tilt data-merge="-100,80">
+                    <div class="h-48 bg-gradient-to-br from-volt/20 to-dark-circuit flex items-center justify-center">
+                        <svg class="w-20 h-20 text-volt/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    </div>
+                    <div class="p-6 bg-wire/50">
+                        <h3 class="text-volt font-semibold mb-2" data-i="work1-title">Maison Individuelle</h3>
+                        <p class="text-gray-400 text-sm" data-i="work1-desc">Installation complète + tableau électrique 3 phases</p>
+                    </div>
+                </div>
+                <div class="card-3d merge-card rounded-xl overflow-hidden border border-volt/20 electric-glow-hover" data-tilt data-merge="0,100">
+                    <div class="h-48 bg-gradient-to-br from-spark/20 to-dark-circuit flex items-center justify-center">
+                        <svg class="w-20 h-20 text-volt/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                    </div>
+                    <div class="p-6 bg-wire/50">
+                        <h3 class="text-volt font-semibold mb-2" data-i="work2-title">Bureaux Entreprise</h3>
+                        <p class="text-gray-400 text-sm" data-i="work2-desc">Éclairage LED et climatisation</p>
+                    </div>
+                </div>
+                <div class="card-3d merge-card rounded-xl overflow-hidden border border-volt/20 electric-glow-hover" data-tilt data-merge="100,80">
+                    <div class="h-48 bg-gradient-to-br from-current/20 to-dark-circuit flex items-center justify-center">
+                        <svg class="w-20 h-20 text-volt/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <div class="p-6 bg-wire/50">
+                        <h3 class="text-volt font-semibold mb-2" data-i="work3-title">Borne de Recharge</h3>
+                        <p class="text-gray-400 text-sm" data-i="work3-desc">Installation Wallbox véhicule électrique</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- À propos / Confiance -->
+    <section id="about" class="relative py-24 z-10 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="merge-card" data-merge="-120,0">
+                    <span class="text-volt text-sm tracking-widest" data-i="about-sub">POURQUOI NOUS CHOISIR</span>
+                    <h2 class="font-display text-5xl text-white mt-2 mb-6" data-i="about-title">EXPERTISE & FIABILITÉ</h2>
+                    <div class="circuit-line w-24 mb-6"></div>
+                    <p class="text-gray-400 mb-4" data-i="about-desc">
+                        Avec plus de 15 ans d'expérience dans le domaine électrique, nous garantissons des interventions 
+                        conformes aux normes en vigueur et une qualité de travail irréprochable.
+                    </p>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-volt shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg><span data-i="about-li1">Qualification Qualifelec RGE</span></li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-volt shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg><span data-i="about-li2">Assurance décennale à jour</span></li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-volt shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg><span data-i="about-li3">Devis gratuit et détaillé</span></li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-volt shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg><span data-i="about-li4">Intervention rapide</span></li>
+                    </ul>
+                </div>
+                <div class="grid grid-cols-2 gap-6 perspective-3d" id="about-stats">
+                    <div class="card-3d merge-card bg-wire/50 border border-volt/20 rounded-xl p-8 text-center electric-glow" data-tilt data-merge="80,-60">
+                        <span class="font-display text-5xl text-volt block">15+</span>
+                        <span class="text-gray-400" data-i="stat1">Années d'expérience</span>
+                    </div>
+                    <div class="card-3d merge-card bg-wire/50 border border-volt/20 rounded-xl p-8 text-center electric-glow" data-tilt data-merge="-80,-60">
+                        <span class="font-display text-5xl text-volt block">500+</span>
+                        <span class="text-gray-400" data-i="stat2">Projets réalisés</span>
+                    </div>
+                    <div class="card-3d merge-card bg-wire/50 border border-volt/20 rounded-xl p-8 text-center electric-glow" data-merge="80,60">
+                        <span class="font-display text-5xl text-volt block">100%</span>
+                        <span class="text-gray-400" data-i="stat3">Clients satisfaits</span>
+                    </div>
+                    <div class="card-3d merge-card bg-wire/50 border border-volt/20 rounded-xl p-8 text-center electric-glow" data-tilt data-merge="-80,60">
+                        <span class="font-display text-5xl text-volt block">24h</span>
+                        <span class="text-gray-400" data-i="stat4">Dépannage d'urgence</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="relative py-24 z-10">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 animate-on-scroll">
+                <span class="text-volt text-sm tracking-widest" data-i="contact-sub">PRÊT À BRANCHER ?</span>
+                <h2 class="font-display text-5xl md:text-6xl text-white mt-2 mb-4" data-i="contact-title">CONTACTEZ-NOUS</h2>
+                <div class="circuit-line w-32 mx-auto mb-6"></div>
+                <p class="text-gray-400" data-i="contact-desc">Envoyez-nous un message, nous vous répondrons rapidement.</p>
+            </div>
+            
+            <div id="contact-success" class="hidden mb-6 p-4 bg-green-500/20 border border-green-500/50 rounded-xl text-green-400 text-center" data-i="form-success-msg">
+                Votre message a bien été envoyé. Nous vous répondrons rapidement.
+            </div>
+            <form id="contact-form" class="merge-card bg-wire/50 border border-volt/20 rounded-2xl p-8 electric-glow-hover transition-all transition-smooth" action="https://formsubmit.co/hashdiop97@gmail.com" method="POST" data-merge="0,100">
+                <input type="hidden" name="_subject" value="Contact depuis le site Électricité Pro">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" id="form-submit-next" value="">
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-volt text-sm mb-2" data-i="form-name">Nom complet</label>
+                        <input type="text" name="name" required class="w-full bg-dark-circuit border border-volt/30 rounded-lg px-4 py-3 focus:border-volt focus:outline-none transition-colors" data-i-placeholder="form-name-ph">
+                    </div>
+                    <div>
+                        <label class="block text-volt text-sm mb-2" data-i="form-phone">Téléphone</label>
+                        <input type="tel" name="phone" class="w-full bg-dark-circuit border border-volt/30 rounded-lg px-4 py-3 focus:border-volt focus:outline-none transition-colors" data-i-placeholder="form-phone-ph">
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-volt text-sm mb-2">Email</label>
+                    <input type="email" name="email" required class="w-full bg-dark-circuit border border-volt/30 rounded-lg px-4 py-3 focus:border-volt focus:outline-none transition-colors" placeholder="votre@email.com">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-volt text-sm mb-2" data-i="form-message">Message</label>
+                    <textarea rows="4" name="message" required class="w-full bg-dark-circuit border border-volt/30 rounded-lg px-4 py-3 focus:border-volt focus:outline-none resize-none transition-colors" data-i-placeholder="form-message-ph" placeholder="Votre message..."></textarea>
+                </div>
+                <button type="submit" class="w-full py-4 bg-volt text-dark-circuit font-semibold rounded-lg hover:bg-spark transition-all electric-glow-hover" data-i="form-submit">
+                    Envoyer le message
+                </button>
+            </form>
+            
+            <div class="mt-12 flex flex-col sm:flex-row gap-6 justify-center items-center text-gray-400">
+                <a href="tel:+33000000000" class="flex items-center gap-2 hover:text-volt transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    06 00 00 00 00
+                </a>
+                <a href="mailto:contact@electriquepro.fr" class="flex items-center gap-2 hover:text-volt transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    contact@electriquepro.fr
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative py-12 border-t border-volt/20 z-10 overflow-hidden">
+        <div class="merge-card max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4" data-merge="0,40">
+            <p class="font-display text-xl text-volt"><span data-i="footer-logo">ÉLECTRIQUE</span><span class="text-white">PRO</span></p>
+            <p class="text-gray-500 text-sm" data-i="footer-copy">© 2025 - Tous droits réservés</p>
+            <div class="flex gap-6">
+                <a href="#" class="text-gray-500 hover:text-volt transition-colors" data-i="footer-legal">Mentions légales</a>
+                <a href="#" class="text-gray-500 hover:text-volt transition-colors">CGV</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Traductions
+        const t = {
+            fr: {
+                'nav-logo': 'ÉLECTRIQUE', 'nav-home': 'Accueil', 'nav-services': 'Services', 'nav-works': 'Réalisations', 'nav-contact': 'Contact',
+                'hero-badge': 'Électricien Certifié & Installateur', 'hero-title1': 'BRANCHEZ', 'hero-title2': 'VOTRE PROJET',
+                'hero-desc': 'Solutions électriques professionnelles pour particuliers et entreprises. Installation, rénovation et dépannage avec une expertise reconnue.',
+                'hero-cta1': 'Devis Gratuit', 'hero-cta2': 'Nos Services',
+                'services-sub': 'CE QUE NOUS OFFRONS', 'services-title': 'NOS SERVICES',
+                'svc1-title': 'Installation Électrique', 'svc1-desc': 'Installations neuves, mises aux normes et tableaux électriques pour votre habitat ou entreprise.',
+                'svc2-title': 'Dépannage & Réparation', 'svc2-desc': 'Intervention rapide 7j/7 pour tous vos problèmes électriques : panne, court-circuit, dysfonctionnement.',
+                'svc3-title': 'Rénovation', 'svc3-desc': 'Mise aux normes NF C 15-100, remplacement de câblage et modernisation de vos installations.',
+                'svc4-title': 'Énergies Renouvelables', 'svc4-desc': 'Panneaux solaires, bornes de recharge véhicule électrique et solutions éco-responsables.',
+                'svc5-title': 'Domotique', 'svc5-desc': 'Maison connectée, éclairage intelligent et systèmes d\'automatisation sur mesure.',
+                'svc6-title': 'Diagnostic & Expertise', 'svc6-desc': 'Étude de conformité, diagnostic électrique obligatoire et conseils personnalisés.',
+                'works-sub': 'NOTRE TRAVAIL', 'works-title': 'RÉALISATIONS',
+                'work1-title': 'Maison Individuelle', 'work1-desc': 'Installation complète + tableau électrique 3 phases',
+                'work2-title': 'Bureaux Entreprise', 'work2-desc': 'Éclairage LED et climatisation',
+                'work3-title': 'Borne de Recharge', 'work3-desc': 'Installation Wallbox véhicule électrique',
+                'about-sub': 'POURQUOI NOUS CHOISIR', 'about-title': 'EXPERTISE & FIABILITÉ',
+                'about-desc': "Avec plus de 15 ans d'expérience dans le domaine électrique, nous garantissons des interventions conformes aux normes en vigueur et une qualité de travail irréprochable.",
+                'about-li1': 'Qualification Qualifelec RGE', 'about-li2': 'Assurance décennale à jour', 'about-li3': 'Devis gratuit et détaillé', 'about-li4': 'Intervention rapide',
+                'stat1': "Années d'expérience", 'stat2': 'Projets réalisés', 'stat3': 'Clients satisfaits', 'stat4': "Dépannage d'urgence",
+                'contact-sub': 'PRÊT À BRANCHER ?', 'contact-title': 'CONTACTEZ-NOUS', 'contact-desc': 'Envoyez-nous un message, nous vous répondrons rapidement.',
+                'form-name': 'Nom complet', 'form-name-ph': 'Votre nom', 'form-phone': 'Téléphone', 'form-phone-ph': '06 00 00 00 00',
+                'form-message': 'Message', 'form-message-ph': 'Votre message...', 'form-submit': 'Envoyer le message',
+                'form-success-msg': 'Votre message a bien été envoyé. Nous vous répondrons rapidement.',
+                'footer-logo': 'ÉLECTRIQUE', 'footer-copy': '© 2025 - Tous droits réservés', 'footer-legal': 'Mentions légales'
+            },
+            en: {
+                'nav-logo': 'ELECTRIC', 'nav-home': 'Home', 'nav-services': 'Services', 'nav-works': 'Projects', 'nav-contact': 'Contact',
+                'hero-badge': 'Certified Electrician & Installer', 'hero-title1': 'POWER', 'hero-title2': 'YOUR PROJECT',
+                'hero-desc': 'Professional electrical solutions for individuals and businesses. Installation, renovation and troubleshooting with recognized expertise.',
+                'hero-cta1': 'Free Quote', 'hero-cta2': 'Our Services',
+                'services-sub': 'WHAT WE OFFER', 'services-title': 'OUR SERVICES',
+                'svc1-title': 'Electrical Installation', 'svc1-desc': 'New installations, compliance upgrades and electrical panels for your home or business.',
+                'svc2-title': 'Repair & Maintenance', 'svc2-desc': 'Fast response 7 days a week for all electrical issues: outage, short circuit, malfunction.',
+                'svc3-title': 'Renovation', 'svc3-desc': 'NF C 15-100 compliance, wiring replacement and modernization of your installations.',
+                'svc4-title': 'Renewable Energy', 'svc4-desc': 'Solar panels, EV charging stations and eco-friendly solutions.',
+                'svc5-title': 'Home Automation', 'svc5-desc': 'Smart home, intelligent lighting and custom automation systems.',
+                'svc6-title': 'Diagnostic & Expertise', 'svc6-desc': 'Compliance study, mandatory electrical inspection and personalized advice.',
+                'works-sub': 'OUR WORK', 'works-title': 'PROJECTS',
+                'work1-title': 'Single Family Home', 'work1-desc': 'Complete installation + 3-phase electrical panel',
+                'work2-title': 'Office Building', 'work2-desc': 'LED lighting and climate control',
+                'work3-title': 'Charging Station', 'work3-desc': 'Wallbox EV charger installation',
+                'about-sub': 'WHY CHOOSE US', 'about-title': 'EXPERTISE & RELIABILITY',
+                'about-desc': 'With over 15 years of experience in the electrical field, we guarantee interventions compliant with current standards and impeccable work quality.',
+                'about-li1': 'Qualifelec RGE certification', 'about-li2': 'Up-to-date decennial insurance', 'about-li3': 'Free detailed quote', 'about-li4': 'Fast response',
+                'stat1': "Years of experience", 'stat2': 'Projects completed', 'stat3': 'Satisfied clients', 'stat4': 'Emergency service',
+                'contact-sub': 'READY TO POWER UP?', 'contact-title': 'CONTACT US', 'contact-desc': 'Send us a message, we will get back to you soon.',
+                'form-name': 'Full name', 'form-name-ph': 'Your name', 'form-phone': 'Phone', 'form-phone-ph': '+33 6 00 00 00 00',
+                'form-message': 'Message', 'form-message-ph': 'Your message...', 'form-submit': 'Send message',
+                'form-success-msg': 'Your message has been sent successfully. We will get back to you soon.',
+                'footer-logo': 'ELECTRIC', 'footer-copy': '© 2025 - All rights reserved', 'footer-legal': 'Legal notice'
+            }
+        };
+
+        function setLang(lang) {
+            document.documentElement.setAttribute('data-lang', lang);
+            document.documentElement.lang = lang === 'fr' ? 'fr' : 'en';
+            localStorage.setItem('lang', lang);
+            document.querySelectorAll('[data-i]').forEach(el => {
+                const k = el.getAttribute('data-i');
+                if (t[lang][k]) el.textContent = t[lang][k];
+            });
+            document.querySelectorAll('[data-i-placeholder]').forEach(el => {
+                const k = el.getAttribute('data-i-placeholder');
+                if (t[lang][k]) el.placeholder = t[lang][k];
+            });
+            document.getElementById('lang-fr').classList.toggle('opacity-60', lang !== 'fr');
+            document.getElementById('lang-fr').classList.toggle('text-volt', lang === 'fr');
+            document.getElementById('lang-en').classList.toggle('opacity-60', lang !== 'en');
+            document.getElementById('lang-en').classList.toggle('text-volt', lang === 'en');
+            const frM = document.getElementById('lang-fr-mobile');
+            const enM = document.getElementById('lang-en-mobile');
+            if (frM) { frM.classList.toggle('opacity-60', lang !== 'fr'); frM.classList.toggle('text-volt', lang === 'fr'); }
+            if (enM) { enM.classList.toggle('opacity-60', lang !== 'en'); enM.classList.toggle('text-volt', lang === 'en'); }
+        }
+
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            const sun = document.getElementById('icon-sun');
+            const moon = document.getElementById('icon-moon');
+            const sunM = document.getElementById('icon-sun-mobile');
+            const moonM = document.getElementById('icon-moon-mobile');
+            if (theme === 'dark') {
+                if (sun) sun.classList.add('hidden');
+                if (moon) moon.classList.remove('hidden');
+                if (sunM) sunM.classList.add('hidden');
+                if (moonM) moonM.classList.remove('hidden');
+            } else {
+                if (sun) sun.classList.remove('hidden');
+                if (moon) moon.classList.add('hidden');
+                if (sunM) sunM.classList.remove('hidden');
+                if (moonM) moonM.classList.add('hidden');
+            }
+        }
+
+        function toggleTheme() {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            setTheme(theme);
+        }
+
+        document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+        document.getElementById('theme-toggle-mobile').addEventListener('click', toggleTheme);
+        document.getElementById('lang-fr').addEventListener('click', () => setLang('fr'));
+        document.getElementById('lang-en').addEventListener('click', () => setLang('en'));
+        const frM = document.getElementById('lang-fr-mobile');
+        const enM = document.getElementById('lang-en-mobile');
+        if (frM) frM.addEventListener('click', () => setLang('fr'));
+        if (enM) enM.addEventListener('click', () => setLang('en'));
+
+        setLang(localStorage.getItem('lang') || 'fr');
+        setTheme(localStorage.getItem('theme') || 'dark');
+
+        // FormSubmit : redirection après envoi (obligatoire : page servie en https://, pas en file://)
+        const formNext = document.getElementById('form-submit-next');
+        if (formNext && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
+            const base = window.location.origin + window.location.pathname;
+            formNext.value = base + (base.includes('?') ? '&' : '?') + 'sent=1#contact';
+        }
+        // Afficher le message de succès si on revient après envoi
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('sent') === '1') {
+            const successEl = document.getElementById('contact-success');
+            if (successEl) {
+                successEl.classList.remove('hidden');
+                const lang = document.documentElement.getAttribute('data-lang') || 'fr';
+                if (t[lang] && t[lang]['form-success-msg']) successEl.textContent = t[lang]['form-success-msg'];
+                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+            }
+            history.replaceState(null, '', window.location.pathname + '#contact');
+        }
+
+        // Scroll animations - Intersection Observer
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+        document.querySelectorAll('.animate-on-scroll').forEach(el => obs.observe(el));
+
+        // Curseur effet éclair - suivi + spark au clic
+        const cursor = document.getElementById('cursor-glow');
+        let x = 0, y = 0, mx = 0, my = 0;
+        document.addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; });
+        function loop() {
+            mx += (x - mx) * 0.15;
+            my += (y - my) * 0.15;
+            if (cursor) { cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; }
+            requestAnimationFrame(loop);
+        }
+        loop();
+        document.addEventListener('click', () => {
+            if (cursor) { cursor.classList.add('click'); setTimeout(() => cursor.classList.remove('click'), 400); }
+        });
+
+        // Parallax 3D Hero - léger mouvement au survol de la section
+        const hero = document.getElementById('hero-content');
+        const heroSection = document.getElementById('accueil');
+        if (hero && heroSection) {
+            heroSection.addEventListener('mousemove', (e) => {
+                const rect = heroSection.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+                const y = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
+                hero.style.transform = `perspective(1000px) rotateY(${x}deg) rotateX(${y}deg) translateZ(0)`;
+            });
+            heroSection.addEventListener('mouseleave', () => { hero.style.transform = ''; });
+        }
+
+        // Merge au scroll - toutes les sections avec directions variées
+        const mergeElements = document.querySelectorAll('[data-merge]');
+        const mult = () => window.innerWidth < 768 ? 0.65 : 1;
+        function getSectionProgress(el) {
+            const section = el.closest('section') || el.closest('footer');
+            if (!section) return 0;
+            const rect = section.getBoundingClientRect();
+            const windowH = window.innerHeight;
+            if (rect.top > windowH) return 0;
+            const progress = 1 - Math.min(1, Math.max(0, (rect.top - windowH * 0.35) / (windowH * 0.7)));
+            return Math.pow(progress, 0.7);
+        }
+        function updateScrollMerge() {
+            mergeElements.forEach(el => {
+                if (el.matches(':hover') && el.hasAttribute('data-tilt')) return;
+                const progress = getSectionProgress(el);
+                const m = el.dataset.merge?.split(',').map(Number) || [0, 0];
+                const tx = m[0] * (1 - progress) * mult();
+                const ty = m[1] * (1 - progress) * mult();
+                const hasCard3d = el.classList.contains('card-3d');
+                const base = hasCard3d ? 'perspective(800px) rotateX(0) rotateY(0) ' : '';
+                el.style.transform = `${base}translate(${tx}px, ${ty}px) translateZ(0)`;
+                el.style.opacity = Math.min(1, progress * 1.3);
+            });
+        }
+        window.addEventListener('scroll', updateScrollMerge, { passive: true });
+        updateScrollMerge();
+
+        // Effet 3D tilt - les cartes suivent la souris
+        document.querySelectorAll('[data-tilt]').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width;
+                const y = (e.clientY - rect.top) / rect.height;
+                const rotX = (y - 0.5) * -12;
+                const rotY = (x - 0.5) * 12;
+                card.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(15px)`;
+                card.style.boxShadow = `0 25px 50px rgba(0,0,0,0.25), ${rotY * 2}px ${rotX * 2}px 30px rgba(255,215,0,0.15)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                if (card.dataset.merge) updateScrollMerge();
+                else {
+                    card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateZ(0)';
+                }
+                card.style.removeProperty('box-shadow');
+            });
+        });
+    </script>
+</body>
+</html>

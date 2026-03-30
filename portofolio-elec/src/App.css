@@ -1,0 +1,32 @@
+/* Light mode overrides */
+html[data-theme="light"] body,
+html[data-theme="light"] .bg-dark-circuit {
+  background: #f1f5f9 !important;
+  color: #0c1222;
+}
+
+html[data-theme="light"] .text-white {
+  color: #0c1222 !important;
+}
+
+html[data-theme="light"] .text-gray-400 {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .bg-wire\/50 {
+  background: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+html[data-theme="light"] .border-volt\/20 {
+  border-color: rgba(184, 134, 11, 0.5) !important;
+}
+
+html[data-theme="light"] .text-volt {
+  color: #b8860b !important;
+}
+
+html[data-theme="light"] nav.nav-light {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-color: rgba(184, 134, 11, 0.4);
+}
